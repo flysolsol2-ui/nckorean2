@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>진해냉천중 6W2H 아이디어 발전소</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #F9F7F3;
+        }
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        .card {
+            transition: all 0.3s ease-in-out;
+        }
+        .card .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+        }
+        .card.active .details {
+            max-height: 500px; /* 충분한 높이 */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .idea-btn {
+            transition: all 0.2s ease;
+        }
+        .idea-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .step-bubble {
+            background-color: #4A5568; /* gray-700 */
+        }
+        /* Chosen Palette: Warm Neutrals with Soft Accents */
+        /* Application Structure Plan: The application is structured as a three-step, single-page wizard that guides the user through the 6W2H process. Step 1: Define the problem. Step 2: An interactive grid of 8 cards for brainstorming ideas for each 6W2H question. Step 3: A summary section to synthesize and combine the best ideas. This task-oriented flow transforms the static report into an engaging tool, making the learning process active and practical for students. */
+        /* Visualization & Content Choices: The core of the app is the interactive grid of cards, built with HTML/Tailwind. Each card represents a 6W2H question and expands on click to reveal an input area, replacing a static table for better user focus. Vanilla JavaScript handles all interactions, such as toggling card details, updating a summary view in real-time as the user types, and allowing users to add predefined example ideas to their own brainstorm. This design choice turns a passive guide into an active, hands-on creativity tool, directly supporting the designed sequential structure. */
+        /* CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. */
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3 text-gray-900">💡 진해냉천중 6W2H 아이디어 발전소 🚀</h1>
+            <p class="text-lg text-gray-600">우리 주변의 문제를 해결할 반짝이는 아이디어를 만드는 8가지 비밀 질문!</p>
+        </header>
+
+        <!-- Step 1: Define Problem -->
+        <section id="step1" class="mb-16 bg-white p-8 rounded-2xl shadow-lg">
+            <div class="flex items-center mb-6">
+                <div class="step-bubble w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-xl mr-4">1</div>
+                <h2 class="text-2xl md:text-3xl font-bold">문제 정하기</h2>
+            </div>
+            <p class="mb-4 text-gray-600">가장 먼저, 우리가 해결하고 싶은 문제를 구체적으로 적어보세요. 명확한 문제 정의는 좋은 아이디어의 시작입니다.</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input type="text" id="problem-input" placeholder="예: 급식 잔반이 너무 많이 남는다!" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-300 focus:border-orange-300 transition">
+                <button id="start-btn" class="bg-orange-500 text-white font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors shadow-md">아이디어 찾기 시작! →</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Brainstorming Grid -->
+        <section id="step2" class="mb-16 hidden">
+            <div class="flex items-center mb-6">
+                <div class="step-bubble w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-xl mr-4">2</div>
+                <h2 class="text-2xl md:text-3xl font-bold">8가지 질문으로 아이디어 찾기</h2>
+            </div>
+            <p class="mb-8 text-gray-600">아래 8개의 질문 카드를 하나씩 눌러보고, 떠오르는 아이디어를 자유롭게 적어보세요!</p>
+            <div id="card-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards will be injected here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Step 3: Synthesize Ideas -->
+        <section id="step3" class="hidden">
+            <div class="flex items-center mb-6">
+                <div class="step-bubble w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-xl mr-4">3</div>
+                <h2 class="text-2xl md:text-3xl font-bold">최고의 아이디어 조합하기</h2>
+            </div>
+            <p class="mb-4 text-gray-600">지금까지 나온 아이디어들을 한눈에 살펴보세요. 이 아이디어들을 조합해서 우리만의 주장을 만들어 봅시다.</p>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <h3 class="font-bold text-xl mb-4 border-b pb-2">나의 아이디어 요약</h3>
+                <div id="summary-container" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mb-8">
+                    <!-- Summary will be injected here -->
+                </div>
+
+                <h3 class="font-bold text-xl mb-4">🏆 최종 해결 아이디어</h3>
+                <textarea id="final-solution" rows="6" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-300 focus:border-teal-300" placeholder="예시: 학생회가 주도해서 매월 마지막 주 급식실 입구에 '우리 반 잔반 그래프'를 그리고, QR코드로 '다음 달 먹고 싶은 메뉴'를 투표받는다. 참여율이 높은 반에는 후식 뽑기 기회를 준다!"></textarea>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const cardData = [
+            { id: 'who', emoji: '👨‍👩‍👧‍👦', title: 'Who?', question: '누가 이 문제를 해결하는 데 도움을 줄 수 있을까?', examples: ['학생회가 캠페인을 주도해요!', '영양사 선생님과 신메뉴를 개발해요.'] },
+            { id: 'whom', emoji: '🙋‍♀️', title: 'Whom?', question: '이 아이디어는 누구를 위한 것일까? (누구에게 도움이 될까?)', examples: ["(편식하는 친구) → '오늘의 튼튼 반찬' 스티커 붙이기"] },
+            { id: 'when', emoji: '🗓️', title: 'When?', question: '언제 실행하면 가장 효과적일까?', examples: ["(미리) 식단 나오기 전, '먹고 싶은 메뉴' 설문조사"] },
+            { id: 'where', emoji: '📍', title: 'Where?', question: '어디서 실행하면 좋을까?', examples: ["(급식실 입구) '우리 반 잔반 무게' 그래프 그리기"] },
+            { id: 'what', emoji: '🎨', title: 'What?', question: '무엇을 새롭게 시도해 볼 수 있을까?', examples: ["'나만의 비빔밥 데이'를 운영해요! (스스로 재료 담기)"] },
+            { id: 'why', emoji: '❤️', title: 'Why?', question: '사람들은 왜 이 아이디어에 참여할까? (효과나 보상)', examples: ["(재미/보상) 잔반 없는 반에게 '후식 뽑기' 기회를 줘요!"] },
+            { id: 'how', emoji: '🛠️', title: 'How?', question: '어떻게 하면 효과적으로 실행할 수 있을까?', examples: ["(쉽게) QR코드로 간단하게 설문조사에 참여하게 해요."] },
+            { id: 'howmuch', emoji: '⚖️', title: 'How much?', question: '어느 정도의 효과를 목표로 할까?', examples: ["(목표) → 한 달 안에 잔반 쓰레기통 2개 줄이기!"] }
+        ];
+
+        const userIdeas = {};
+
+        const startBtn = document.getElementById('start-btn');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const cardGrid = document.getElementById('card-grid');
+        const summaryContainer = document.getElementById('summary-container');
+
+        function initializeApp() {
+            // Populate cards
+            cardData.forEach(data => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card bg-white rounded-2xl shadow-md p-6 cursor-pointer hover:shadow-xl hover:-translate-y-1';
+                cardEl.dataset.id = data.id;
+
+                cardEl.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold">${data.emoji} ${data.title}</h3>
+                        <span class="text-2xl arrow transform transition-transform">▼</span>
+                    </div>
+                    <div class="details">
+                        <p class="text-gray-600 mt-4 mb-3 font-semibold">${data.question}</p>
+                        <div class="mb-3">
+                            <h4 class="text-sm font-bold text-gray-500 mb-2">💡 아이디어 예시</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${data.examples.map(ex => `<button class="idea-btn text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full hover:bg-gray-300">${ex}</button>`).join('')}
+                            </div>
+                        </div>
+                        <textarea class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300" rows="4" placeholder="여기에 아이디어를 적어보세요..."></textarea>
+                    </div>
+                `;
+                cardGrid.appendChild(cardEl);
+
+                // Initialize summary
+                const summaryItem = document.createElement('div');
+                summaryItem.innerHTML = `
+                    <h4 class="font-bold">${data.emoji} ${data.title}</h4>
+                    <p id="summary-${data.id}" class="text-gray-600 text-sm pl-1 mt-1">-</p>
+                `;
+                summaryContainer.appendChild(summaryItem);
+
+                userIdeas[data.id] = '';
+            });
+
+            // Add event listeners
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.tagName.toLowerCase() !== 'button' && e.target.tagName.toLowerCase() !== 'textarea') {
+                        card.classList.toggle('active');
+                        card.querySelector('.arrow').classList.toggle('rotate-180');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.idea-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const card = btn.closest('.card');
+                    const textarea = card.querySelector('textarea');
+                    textarea.value += (textarea.value ? ' ' : '') + btn.textContent;
+                    textarea.dispatchEvent(new Event('input'));
+                });
+            });
+
+            document.querySelectorAll('textarea').forEach(textarea => {
+                textarea.addEventListener('input', () => {
+                    const cardId = textarea.closest('.card').dataset.id;
+                    userIdeas[cardId] = textarea.value;
+                    updateSummary(cardId);
+                });
+            });
+        }
+
+        function updateSummary(cardId) {
+            const summaryP = document.getElementById(`summary-${cardId}`);
+            summaryP.textContent = userIdeas[cardId] || '-';
+        }
+
+        startBtn.addEventListener('click', () => {
+            const problemInput = document.getElementById('problem-input');
+            if (problemInput.value.trim() === '') {
+                alert('해결하고 싶은 문제를 먼저 입력해주세요!');
+                return;
+            }
+            step2.classList.remove('hidden');
+            step3.classList.remove('hidden');
+            
+            // Scroll to step 2
+            step2.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        initializeApp();
+    </script>
+
+</body>
+</html>
